@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234740-99BD-SalazarShahbeigiPassiveMemoryClassicalEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite system dimension $d\\ge 1$ and memory dimension $r\\ge 1$, let $\\tau$ be a memory density matrix and let $N_{\\mathrm{en}}$ and $N_{\\mathrm{de}}$ be channels on the joint system and memory. Suppose this realization implements a dephasing superchannel with Gram matrix $C$, and the memory is passive. Must $C$ be classical, meaning that there exist finitely many weights $q_a\\ge 0$ with $\\sum_a q_a=1$ and $d\\times d$ Gram matrices $P_a,Q_a$ such that $C=\\sum_a q_a(P_a\\otimes Q_a)$?",
+          "title": "Salazar–Shahbeigi question on passive and classical memory for dephasing superchannels",
+          "value": "The question tests whether input-independent memory can induce dephasing noise on a gate beyond what classically correlated pre- and post-dephasing can produce."
+        },
+        "zh": {
+          "statement": "任取有限的系统维数 $d\\ge 1$ 和记忆维数 $r\\ge 1$。设 $\\tau$ 是记忆的密度矩阵，$N_{\\mathrm{en}}$ 和 $N_{\\mathrm{de}}$ 是作用于系统与记忆的联合通道。若该实现给出 Gram 矩阵为 $C$ 的去相位超通道，且记忆是被动的，那么 $C$ 是否必为经典 Gram 矩阵？也就是说，是否存在有限个权重 $q_a\\ge 0$，满足 $\\sum_a q_a=1$，以及 $d\\times d$ 的 Gram 矩阵 $P_a,Q_a$，使 $C=\\sum_a q_a(P_a\\otimes Q_a)$？",
+          "title": "Salazar–Shahbeigi 去相位超通道的被动记忆与经典记忆问题",
+          "value": "该问题考察与输入无关的记忆能否产生仅靠经典随机性关联前后去相位通道所无法模拟的量子门噪声。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roberto Salazar",
+          "Fereshte Shahbeigi"
+        ],
+        "locator": "§V.C, “Dephasing superchannels acting on qubit channels,” p. 7 (PDF p. 7), left column, first paragraph after the proof of Proposition 1, asking “whether a passive memory in any dimension is equivalent to a classical memory.”",
+        "path": "README.md",
+        "prior_credit": "Salazar and Shahbeigi proved the qubit case in Proposition 1 and posed the question in higher dimensions in §V.C. The TrureTuring team formalized a counterexample with a qutrit system and qubit memory at the cited commit.",
+        "revision": "cbe86ebe36cac8eaeba982da91deb0af74faa57e",
+        "sha256": "84a5fcb80874eeb19bffda84a354c879be70d6b3d918adb0286b82455d4b6295"
+      },
+      "state": "preparing",
+      "target_digest": "2e0c166ed64ae1024f3777902c0e9977323eaeda1ddae2f94e2199168b62eee0"
+    }
+  }
 }
