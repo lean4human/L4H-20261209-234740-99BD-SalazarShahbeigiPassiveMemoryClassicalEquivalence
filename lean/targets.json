@@ -24,6 +24,30 @@
           "value": "该问题考察与输入无关的记忆能否产生仅靠经典随机性关联前后去相位通道所无法模拟的量子门噪声。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is allowed and dimension two is included as the paper’s established qubit case. Positive dimensions exclude zero-dimensional density and Choi degeneracies. Finite convex combinations allow zero weights but their sum excludes an empty family.",
+        "correspondence": {
+          "conclusion": "The conclusion is existence of finitely many real nonnegative coefficients summing to one and two families of system-dimension Gram matrices such that C is their convex Kronecker-product sum.",
+          "correspondence": "Each clause is anchored in the frozen README and Target. The matrix indices are output first, the trace over memory gives the implemented system channel, the trace over system determines passivity, and the normalized Choi action is quantified over every system channel.",
+          "definitions": "The paper defines finite-dimensional CPTP channels and Gram matrices in §II, the memory realization in Eq. (9), dephasing Gram structure and action in Eqs. (13) and (19), passivity in Definition 2 and Eq. (29), and the classical decomposition in Proposition 1(ii).",
+          "hypotheses": "For all positive finite system and common memory dimensions, the initial density state and joint CPTP maps produce a dephasing Gram multiplier for every system CPTP map. The encoded memory marginal is identical for every pair of input density matrices.",
+          "reviewer": "site-review-a2kCj9VOKGP6ZpN0HZdF2XshrKhmqcAYRpS6b_O_NG4",
+          "scope": "The frozen target takes equal memory-register dimensions and square system channels, within Eq. (9). The universal implication suffices to answer the wider equivalence question negatively because the fixed counterexample lies in this scope. Proposition 1 addresses qubits. The related separability and MIO questions are independent.",
+          "source_statement": "The question in §V.C p. 7 immediately after Proposition 1 asks whether a passive memory in any dimension is equivalent to a classical memory. The direction still open there is passive-to-classical."
+        },
+        "dependencies": "The target imports Mathlib alone and gives explicit definitions of the channel action, partial traces, tensor extension, Gram classes and normalized Choi matrix. The proof adapter separately imports the TrureTuring fixed declaration and will undergo server-side elaboration and proof CI.",
+        "domains": "Finite complex matrices indexed by Fin d and Fin r with positive natural dimensions. Density states are positive and trace one. Kraus-channel operators act on square system or joint registers. Classical coefficients are real.",
+        "evidence": {
+          "audit_sha256": "4e2cdd09fceb9ee443f1644ba6c9ea625ab7cb98f0f9f49368ab465f50010e92",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa0f8642ea7acfad98f9607c67f07ee7fb7116e9d10123f076b1b4ee403a7b8c"
+        },
+        "nonvacuity": "For arbitrary positive dimensions, a normalized memory state and identity joint channels realize every system channel unchanged through the memory. The all-ones Gram matrix is the classical Schur multiplier and these channels are passive. The upstream witness at d=3 and r=2 demonstrates the negative direction occurs in the target domain.",
+        "preparer": "site-publication-cbe86ebe36cac8eaeba982da91deb0af74faa57e",
+        "reviewer": "site-review-a2kCj9VOKGP6ZpN0HZdF2XshrKhmqcAYRpS6b_O_NG4",
+        "source_sha256": "84a5fcb80874eeb19bffda84a354c879be70d6b3d918adb0286b82455d4b6295",
+        "target_digest": "2e0c166ed64ae1024f3777902c0e9977323eaeda1ddae2f94e2199168b62eee0"
+      },
       "source": {
         "authors": [
           "Roberto Salazar",
@@ -35,7 +59,7 @@
         "revision": "cbe86ebe36cac8eaeba982da91deb0af74faa57e",
         "sha256": "84a5fcb80874eeb19bffda84a354c879be70d6b3d918adb0286b82455d4b6295"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e0c166ed64ae1024f3777902c0e9977323eaeda1ddae2f94e2199168b62eee0"
     }
   }

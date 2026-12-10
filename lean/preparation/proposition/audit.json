@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero dimensions are excluded by the positivity guards. Dimensions one and two remain included as valid finite systems.",
+      "clause": "finite-realizations",
+      "conclusion": "Every realization meeting the two subsequent hypotheses is required to have a classical Gram matrix.",
+      "definitions": "Fin d represents the system at both ends of the channel and Fin r the common finite memory register. Their product indexes the joint operators.",
+      "dependencies": "The register typing and finite Kraus and density definitions provide all data required by the realization in Eq. (9).",
+      "hypotheses": "The shared memory dimension is fixed for an individual realization. The initial state and the two channels have the specified joint types.",
+      "nonvacuity": "For every positive d and r a normalized memory state and identity joint channels are available, so the domains are populated.",
+      "quantifiers": "Both positive natural dimensions and all choices of the state, encoder, decoder and Gram candidate are universally bound.",
+      "scope_and_credit": "Salazar and Shahbeigi ask the any-dimension question in §V.C, p. 7. Eq. (9) permits distinct memory registers. This frozen version takes equal register dimensions, which suffice for a negative answer to the wider question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure and mixed states are both included, including rank-deficient states. The one-dimensional state has its only entry equal to one.",
+      "clause": "density-states",
+      "conclusion": "The state typing supplies physically normalized initial and input states throughout the realization and passivity equality.",
+      "definitions": "Complex CStarMatrix positivity is the positive semidefinite order. The trace-one subtype is converted to ordinary matrices by stateMatrix.",
+      "dependencies": "Mathlib CStarMatrix and Matrix.trace supply the positivity and normalization semantics used here.",
+      "hypotheses": "Both positive semidefiniteness and trace equal to one are required at every use of a density state.",
+      "nonvacuity": "For any nonempty finite register a projector onto a basis vector is a trace-one positive semidefinite matrix.",
+      "quantifiers": "The subtype applies to every initial memory density matrix and to each of the two universally quantified input density matrices.",
+      "scope_and_credit": "The paper defines complex density matrices through positivity and trace one in §II, p. 2. Definition 2 applies to these inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular Gram matrices and the identity Gram matrix are allowed. In dimension one the block equality is automatic.",
+      "clause": "gram-conditions",
+      "conclusion": "The assumptions give exactly the Gram restrictions of a dephasing superchannel with the output-first convention.",
+      "definitions": "The pair indexing is output first, input second. The block equality compares entries in diagonal output blocks with the same input indices.",
+      "dependencies": "Mathlib Matrix.PosSemidef and finite pair indexing express the positivity and the block property directly.",
+      "hypotheses": "Implements requires DephasingGram C, including both Gram positivity and equality of all diagonal blocks.",
+      "nonvacuity": "The all-ones square matrix is a positive semidefinite unit-diagonal Gram matrix whose diagonal blocks all coincide.",
+      "quantifiers": "Positivity and the diagonal constraint apply to every Gram candidate. The block condition ranges over all four system indices independently.",
+      "scope_and_credit": "§II, p. 2 defines Gram matrices, and §IV Eq. (13), p. 3 writes the repeated diagonal block C00. Eq. (30) gives an additional consequence of passivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero Kraus operators may occur within a family. An empty family cannot satisfy normalization on a positive-dimensional space.",
+      "clause": "kraus-channels",
+      "conclusion": "Every channel appearing in the implementation is a finite-dimensional CPTP map represented by such a family.",
+      "definitions": "The adjoint is conjugate transpose and the normalization sum is over Fin n. The action at Target lines 19–25 is the sum K_a X K_a†.",
+      "dependencies": "The linear action uses matrix multiplication, conjugate transpose and finite sums, together with distributivity for linearity.",
+      "hypotheses": "The adjoint-product sum equals the identity, ensuring trace preservation. The Kraus-sum representation ensures complete positivity.",
+      "nonvacuity": "The one-element family consisting of the identity operator satisfies the normalization and represents the identity channel.",
+      "quantifiers": "The Kraus family is finite of arbitrary size for each channel, with encoder, decoder and system channel quantified independently.",
+      "scope_and_credit": "§II, p. 2 introduces CPTP channels and their Kraus operator representation. Finite-dimensional square channels admit a finite Kraus family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas work with a one-dimensional memory or a one-dimensional system. Both partial traces have the corresponding finite index sums.",
+      "clause": "memory-realization",
+      "conclusion": "The resulting system map is the ordered composition append, encode, extend E by identity, decode, and discard memory in Eq. (9).",
+      "definitions": "Kronecker product appends τ. The matrix-unit expansion in withMemory is E tensored with the memory identity, and systemMarginal traces over memory.",
+      "dependencies": "Target lines 19–50 define act, the two partial traces, the matrix-unit tensor extension, and implemented independently in Mathlib.",
+      "hypotheses": "The state and both joint channels satisfy the density and Kraus subtypes and the same register sizes are used in all stages.",
+      "nonvacuity": "With identity joint channels and normalized τ the implementation acts as E on the system, providing an admissible realization.",
+      "quantifiers": "The realization is defined for any choice of the initial memory and joint channels, each system channel E and every input matrix X.",
+      "scope_and_credit": "Eq. (9), §III, p. 3 gives the realization. The frozen statement restricts the three memory dimensions to the common size r.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positivity of d guarantees valid Choi normalization. The d=1 case reduces to a single entry and is included.",
+      "clause": "choi-action",
+      "conclusion": "The implemented superchannel acts by Schur multiplication with the given C on each normalized Choi matrix.",
+      "definitions": "Target lines 53–57 define normalized Choi using d inverse times the output entry (i,k) of F applied to the input matrix unit (j,l). Matrix.hadamard is entrywise product.",
+      "dependencies": "The Mathlib matrix-unit and Hadamard definitions and normalized Choi definition implement Eqs. (2) and (19).",
+      "hypotheses": "The Gram and block hypotheses are conjoined with the equality for all CPTP system channels. The system dimension is positive.",
+      "nonvacuity": "Identity encoding and decoding with normalized memory realize the original E for every E. The all-ones Gram matrix provides the corresponding Schur multiplier.",
+      "quantifiers": "Every finite Kraus system channel is quantified for the same C, state and joint channels. The matrix identity covers every pair of row and column indices.",
+      "scope_and_credit": "§II Eq. (2), p. 2 and §IV Eq. (19), p. 4 fix this action on channels. The frozen target quantifies CPTP channels as in the question on dephasing superchannels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure, mixed, coherent and incoherent inputs are included. At d=1 the input state is unique, so equality is automatic.",
+      "clause": "passivity",
+      "conclusion": "Passivity is precisely the second antecedent of the frozen universal implication.",
+      "definitions": "Target memoryMarginal sums over the system index while retaining the two memory indices, giving the encoded memory marginal.",
+      "dependencies": "Target lines 27–29, 66–72 express the partial trace and the ordered tensor product directly over Fin d × Fin r.",
+      "hypotheses": "The marginal must be independent of the input density state. Equality between every pair of marginals expresses that independence.",
+      "nonvacuity": "An identity encoder leaves the initial memory marginal equal to τ for all system density matrices, exhibiting passivity.",
+      "quantifiers": "Both input density states range over the entire state space for the same fixed memory state and encoding channel.",
+      "scope_and_credit": "Definition 2 and Eq. (29), §V.B, p. 5 give independence of the encoded memory state. The statement allows a fixed output memory state distinct from τ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-weight terms are admissible. The empty sum cannot total one, and for d=1 the unit Gram matrix admits a one-term decomposition.",
+      "clause": "classical-decomposition",
+      "conclusion": "C must be exactly a finite convex combination of products of dephasing Gram matrices, the classical representation in Proposition 1(ii).",
+      "definitions": "Gram means positive semidefinite and unit diagonal for every factor. The product is the Kronecker product across output and input indices.",
+      "dependencies": "The finite real sums and scalar action on complex matrices use Mathlib finite sums, real scalar multiplication and Matrix.kronecker.",
+      "hypotheses": "Every coefficient is nonnegative and their total equals one, and both factors at every index satisfy the Gram conditions.",
+      "nonvacuity": "Taking n=1, q=1 and both factors the all-ones Gram matrix gives an explicit classical Gram matrix.",
+      "quantifiers": "The finite cardinal n, the real weight function and two families of d-by-d matrices are existentially quantified for each admissible C.",
+      "scope_and_credit": "§V.C, p. 6 gives this decomposition in Proposition 1(ii). The same classical pre/post-dephasing construction is meaningful in arbitrary finite dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 1 already proves the qubit equivalence. The frozen target includes qubits as well as higher dimensions and the fixed counterexample has d=3 and r=2.",
+      "clause": "open-direction",
+      "conclusion": "The proposition asks passive-to-classical. A counterexample to this universal implication answers the source equivalence question negatively.",
+      "definitions": "Implements combines the dephasing Gram and Choi conditions. Passive concerns the encoded marginal and ClassicalGram is the finite convex decomposition.",
+      "dependencies": "The frozen Target depends only on Mathlib definitions. The separate Solution imports the fixed upstream refutation and bridges the tensor-extension expression.",
+      "hypotheses": "The direction assumes both a dephasing implementation and passivity for every pair of input states, with no further operation-class restriction.",
+      "nonvacuity": "Identity encoding and decoding show that the joint antecedents are attainable. The fixed TrureTuring declaration also supplies a nonclassical passive realization.",
+      "quantifiers": "The two hypotheses imply the existential classical decomposition for every universally bound realization and Gram candidate.",
+      "scope_and_credit": "Salazar and Shahbeigi prove classical-to-passive in Proposition 1 and explicitly pose the higher-dimensional converse on p. 7. TrureTuring is credited with the later formal refutation. The separate separability question and MIO conjecture have their own scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa0f8642ea7acfad98f9607c67f07ee7fb7116e9d10123f076b1b4ee403a7b8c",
+  "repository": "lean4human/L4H-20261209-234740-99BD-SalazarShahbeigiPassiveMemoryClassicalEquivalence",
+  "reviewer_operation": "site-review-a2kCj9VOKGP6ZpN0HZdF2XshrKhmqcAYRpS6b_O_NG4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen README question and assumptions were matched to the paper at §II, Eqs. (2), (9), (13), (19), Definition 2 and Eq. (29), and Proposition 1(ii) with the open paragraph on p. 7. Every domain, state and channel condition, Gram constraint, tensor/trace operation, universal Choi action, passivity and existential conclusion is anchored in the Target. The equal-register finite scope is explicit and the fixed refutation lies inside it. Both decoded language versions agree with this target and the author attribution. The source’s separability and MIO follow-up questions retain their separate coordinates.",
+  "source_digest": "84a5fcb80874eeb19bffda84a354c879be70d6b3d918adb0286b82455d4b6295",
+  "target_id": "proposition"
+}
