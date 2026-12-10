@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite system dimension $d\\ge 1$ and memory dimension $r\\ge 1$, let $\\tau$ be a memory density matrix and let $N_{\\mathrm{en}}$ and $N_{\\mathrm{de}}$ be channels on the joint system and memory.",
+      "id": "finite-realizations",
+      "lean_fragment": "∀ (d r : ℕ), 0 < d → 0 < r →\n    ∀ (τ : PassiveMemory.DensityState (Fin r))\n      (Nen Nde : PassiveMemory.KrausChannel (Fin d × Fin r))\n      (C : PassiveMemory.Mat (Fin d × Fin d)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All matrices are complex, and density matrices are positive semidefinite with trace one.",
+      "id": "density-states",
+      "lean_fragment": "{ρ : CStarMatrix ι ι ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Gram matrix is positive semidefinite with unit diagonal. The matrix $C$ has rows and columns indexed by pairs (output index, input index). Its diagonal blocks coincide, so $C_{(i,j),(i,l)}=C_{(k,j),(k,l)}$ for all $i,k,j,l$.",
+      "id": "gram-conditions",
+      "lean_fragment": "def PassiveMemory.Gram {ι : Type*} [Fintype ι] (C : PassiveMemory.Mat ι) : Prop :=\n  C.PosSemidef ∧ ∀ i, C i i = 1\n\ndef PassiveMemory.DephasingGram {d : ℕ} (C : PassiveMemory.Mat (Fin d × Fin d)) : Prop :=\n  PassiveMemory.Gram C ∧ ∀ i k j l : Fin d, C (i, j) (i, l) = C (k, j) (k, l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each channel is given by a finite Kraus family $(K_a)_a$ with $\\sum_a K_a^\\dagger K_a=I$.",
+      "id": "kraus-channels",
+      "lean_fragment": "def PassiveMemory.KrausChannel (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  Σ n : ℕ, {K : Fin n → PassiveMemory.Mat ι // (∑ a, (K a).conjTranspose * K a) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Xi[E](\\rho)=\\operatorname{Tr}_M\\!\\left[N_{\\mathrm{de}}\\!\\left((E\\otimes\\mathrm{id}_M)\\!\\left(N_{\\mathrm{en}}(\\rho\\otimes\\tau)\\right)\\right)\\right].$$",
+      "id": "memory-realization",
+      "lean_fragment": "PassiveMemory.systemMarginal (PassiveMemory.act Nde (PassiveMemory.withMemory E\n    (PassiveMemory.act Nen (Matrix.kronecker X (PassiveMemory.stateMatrix τ)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$J(\\Xi[E])=C\\odot J(E),\\qquad J(E)_{(i,j),(k,l)}=d^{-1}[E(|j\\rangle\\langle l|)]_{ik}.$$",
+      "id": "choi-action",
+      "lean_fragment": "PassiveMemory.DephasingGram C ∧ ∀ E : PassiveMemory.KrausChannel (Fin d),\n    PassiveMemory.choi d (PassiveMemory.implemented τ Nen Nde E) =\n      Matrix.hadamard C (PassiveMemory.choi d (PassiveMemory.act E))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{Tr}_S N_{\\mathrm{en}}(\\rho\\otimes\\tau)=\\operatorname{Tr}_S N_{\\mathrm{en}}(\\sigma\\otimes\\tau).$$",
+      "id": "passivity",
+      "lean_fragment": "∀ ρ σ : PassiveMemory.DensityState (Fin d),\n    PassiveMemory.memoryMarginal (PassiveMemory.act Nen\n      (Matrix.kronecker (PassiveMemory.stateMatrix ρ) (PassiveMemory.stateMatrix τ))) =\n    PassiveMemory.memoryMarginal (PassiveMemory.act Nen\n      (Matrix.kronecker (PassiveMemory.stateMatrix σ) (PassiveMemory.stateMatrix τ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist finitely many weights $q_a\\ge 0$ with $\\sum_a q_a=1$ and $d\\times d$ Gram matrices $P_a,Q_a$ such that $C=\\sum_a q_a(P_a\\otimes Q_a)$?",
+      "id": "classical-decomposition",
+      "lean_fragment": "∃ (n : ℕ) (q : Fin n → ℝ) (P Q : Fin n → PassiveMemory.Mat (Fin d)),\n    (∀ a, 0 ≤ q a) ∧ (∑ a, q a) = 1 ∧\n    (∀ a, PassiveMemory.Gram (P a) ∧ PassiveMemory.Gram (Q a)) ∧\n    C = ∑ a, q a • Matrix.kronecker (P a) (Q a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose this realization implements a dephasing superchannel with Gram matrix $C$, and the memory is passive. Must $C$ be classical",
+      "id": "open-direction",
+      "lean_fragment": "PassiveMemory.Implements τ Nen Nde C →\n        PassiveMemory.Passive τ Nen → PassiveMemory.ClassicalGram C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cbe86ebe36cac8eaeba982da91deb0af74faa57e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the passive-to-classical implication uniformly over positive finite system and common memory dimensions, using Kraus realizations, normalized Choi matrices and a finite convex Gram decomposition. The fixed TrureTuring result refutes this implication in system dimension three with memory dimension two.",
+      "credit": "Roberto Salazar and Fereshte Shahbeigi proved the qubit equivalence in Proposition 1 and asked the higher-dimensional question in arXiv:2403.19247v1, §V.C, p. 7 (28 March 2024). The journal version appeared in Phys. Scr. 100 (2025), 085110. TrureTuring supplied the fixed formal refutation at b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "The question tests whether an input-independent memory can give gate dephasing beyond classically correlated input and output dephasing channels.",
+      "statement": "For every finite system dimension $d\\ge 1$ and memory dimension $r\\ge 1$, let $\\tau$ be a memory density matrix and let $N_{\\mathrm{en}}$ and $N_{\\mathrm{de}}$ be channels on the joint system and memory. Suppose this realization implements a dephasing superchannel with Gram matrix $C$, and the memory is passive. Must $C$ be classical, meaning that there exist finitely many weights $q_a\\ge 0$ with $\\sum_a q_a=1$ and $d\\times d$ Gram matrices $P_a,Q_a$ such that $C=\\sum_a q_a(P_a\\otimes Q_a)$?",
+      "title": "Salazar–Shahbeigi question on passive and classical memory for dephasing superchannels"
+    },
+    "zh": {
+      "contribution": "冻结命题以有限 Kraus 实现、归一化 Choi 矩阵和有限 Gram 矩阵凸分解刻画任意正整数系统维数及共同记忆维数下由被动性推出经典分解的方向。TrureTuring 的固定声明以三维系统与二维记忆否证该命题。",
+      "credit": "Roberto Salazar 与 Fereshte Shahbeigi 在命题 1 证明量子比特情形的等价性，并在 arXiv:2403.19247v1（2024 年 3 月 28 日）第 V.C 节第 7 页提出高维问题。期刊版发表于 Phys. Scr. 100 (2025), 085110。固定提交 b253d330cf4d798996da941c53ba792e34f46e40 的形式化否证归于 TrureTuring。",
+      "motivation": "该问题考察与输入态无关的记忆所产生的量子门去相位噪声能否总由经典随机变量关联的前后去相位通道模拟。",
+      "statement": "任取有限的系统维数 $d\\ge 1$ 和记忆维数 $r\\ge 1$。设 $\\tau$ 是记忆的密度矩阵，$N_{\\mathrm{en}}$ 和 $N_{\\mathrm{de}}$ 是作用于系统与记忆的联合通道。若该实现给出 Gram 矩阵为 $C$ 的去相位超通道，且记忆是被动的，那么 $C$ 是否必为经典 Gram 矩阵？也就是说，是否存在有限个权重 $q_a\\ge 0$，满足 $\\sum_a q_a=1$，以及 $d\\times d$ 的 Gram 矩阵 $P_a,Q_a$，使 $C=\\sum_a q_a(P_a\\otimes Q_a)$？",
+      "title": "Salazar–Shahbeigi 去相位超通道的被动记忆与经典记忆问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234740-99BD-SalazarShahbeigiPassiveMemoryClassicalEquivalence",
+  "review_scope": {
+    "boundary_cases": "Dimension one is allowed and dimension two is included as the paper’s established qubit case. Positive dimensions exclude zero-dimensional density and Choi degeneracies. Finite convex combinations allow zero weights but their sum excludes an empty family.",
+    "correspondence": {
+      "conclusion": "The conclusion is existence of finitely many real nonnegative coefficients summing to one and two families of system-dimension Gram matrices such that C is their convex Kronecker-product sum.",
+      "correspondence": "Each clause is anchored in the frozen README and Target. The matrix indices are output first, the trace over memory gives the implemented system channel, the trace over system determines passivity, and the normalized Choi action is quantified over every system channel.",
+      "definitions": "The paper defines finite-dimensional CPTP channels and Gram matrices in §II, the memory realization in Eq. (9), dephasing Gram structure and action in Eqs. (13) and (19), passivity in Definition 2 and Eq. (29), and the classical decomposition in Proposition 1(ii).",
+      "hypotheses": "For all positive finite system and common memory dimensions, the initial density state and joint CPTP maps produce a dephasing Gram multiplier for every system CPTP map. The encoded memory marginal is identical for every pair of input density matrices.",
+      "reviewer": "site-review-a2kCj9VOKGP6ZpN0HZdF2XshrKhmqcAYRpS6b_O_NG4",
+      "scope": "The frozen target takes equal memory-register dimensions and square system channels, within Eq. (9). The universal implication suffices to answer the wider equivalence question negatively because the fixed counterexample lies in this scope. Proposition 1 addresses qubits. The related separability and MIO questions are independent.",
+      "source_statement": "The question in §V.C p. 7 immediately after Proposition 1 asks whether a passive memory in any dimension is equivalent to a classical memory. The direction still open there is passive-to-classical."
+    },
+    "dependencies": "The target imports Mathlib alone and gives explicit definitions of the channel action, partial traces, tensor extension, Gram classes and normalized Choi matrix. The proof adapter separately imports the TrureTuring fixed declaration and will undergo server-side elaboration and proof CI.",
+    "domains": "Finite complex matrices indexed by Fin d and Fin r with positive natural dimensions. Density states are positive and trace one. Kraus-channel operators act on square system or joint registers. Classical coefficients are real.",
+    "nonvacuity": "For arbitrary positive dimensions, a normalized memory state and identity joint channels realize every system channel unchanged through the memory. The all-ones Gram matrix is the classical Schur multiplier and these channels are passive. The upstream witness at d=3 and r=2 demonstrates the negative direction occurs in the target domain.",
+    "preparer": "site-publication-cbe86ebe36cac8eaeba982da91deb0af74faa57e",
+    "reviewer": "site-review-a2kCj9VOKGP6ZpN0HZdF2XshrKhmqcAYRpS6b_O_NG4",
+    "source_sha256": "84a5fcb80874eeb19bffda84a354c879be70d6b3d918adb0286b82455d4b6295",
+    "target_digest": "2e0c166ed64ae1024f3777902c0e9977323eaeda1ddae2f94e2199168b62eee0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roberto Salazar",
+      "Fereshte Shahbeigi"
+    ],
+    "locator": "§V.C, “Dephasing superchannels acting on qubit channels,” p. 7 (PDF p. 7), left column, first paragraph after the proof of Proposition 1, asking “whether a passive memory in any dimension is equivalent to a classical memory.”",
+    "path": "README.md",
+    "prior_credit": "Salazar and Shahbeigi proved the qubit case in Proposition 1 and posed the question in higher dimensions in §V.C. The TrureTuring team formalized a counterexample with a qutrit system and qubit memory at the cited commit.",
+    "revision": "cbe86ebe36cac8eaeba982da91deb0af74faa57e",
+    "sha256": "84a5fcb80874eeb19bffda84a354c879be70d6b3d918adb0286b82455d4b6295"
+  },
+  "source_digest": "84a5fcb80874eeb19bffda84a354c879be70d6b3d918adb0286b82455d4b6295",
+  "sources": {
+    "README.md": {
+      "sha256": "84a5fcb80874eeb19bffda84a354c879be70d6b3d918adb0286b82455d4b6295"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Kronecker MatrixOrder\n\nabbrev PassiveMemory.Mat (ι : Type*) := Matrix ι ι ℂ\n\n/-- A density state is positive semidefinite and has trace one. -/\ndef PassiveMemory.DensityState (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  {ρ : CStarMatrix ι ι ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\nnoncomputable def PassiveMemory.stateMatrix {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : PassiveMemory.DensityState ι) : PassiveMemory.Mat ι :=\n  CStarMatrix.ofMatrix.symm ρ.1\n\n/-- A finite Kraus family with the trace-preserving normalization. -/\ndef PassiveMemory.KrausChannel (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  Σ n : ℕ, {K : Fin n → PassiveMemory.Mat ι // (∑ a, (K a).conjTranspose * K a) = 1}\n\nnoncomputable def PassiveMemory.act {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (E : PassiveMemory.KrausChannel ι) :\n    PassiveMemory.Mat ι →ₗ[ℂ] PassiveMemory.Mat ι :=\n  ∑ a : Fin E.1,\n    { toFun := fun X => E.2.1 a * X * (E.2.1 a).conjTranspose\n      map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n      map_smul' c X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul] }\n\nnoncomputable def PassiveMemory.memoryMarginal {d r : ℕ}\n    (X : PassiveMemory.Mat (Fin d × Fin r)) : PassiveMemory.Mat (Fin r) :=\n  fun a b => ∑ i : Fin d, X (i, a) (i, b)\n\nnoncomputable def PassiveMemory.systemMarginal {d r : ℕ}\n    (X : PassiveMemory.Mat (Fin d × Fin r)) : PassiveMemory.Mat (Fin d) :=\n  fun i k => ∑ a : Fin r, X (i, a) (k, a)\n\n/-- The action of the system channel tensored with the memory identity, on matrix units. -/\nnoncomputable def PassiveMemory.withMemory {d r : ℕ} (E : PassiveMemory.KrausChannel (Fin d))\n    (X : PassiveMemory.Mat (Fin d × Fin r)) : PassiveMemory.Mat (Fin d × Fin r) :=\n  fun (i, a) (k, b) =>\n    ∑ j : Fin d, ∑ l : Fin d, ∑ c : Fin r, ∑ e : Fin r,\n      PassiveMemory.act E (Matrix.single j l 1) i k *\n        Matrix.single c e (1 : ℂ) a b * X (j, c) (l, e)\n\n/-- The channel induced by the preparation, encoding, system channel, and decoding in Eq. (9). -/\nnoncomputable def PassiveMemory.implemented {d r : ℕ}\n    (τ : PassiveMemory.DensityState (Fin r))\n    (Nen Nde : PassiveMemory.KrausChannel (Fin d × Fin r))\n    (E : PassiveMemory.KrausChannel (Fin d)) (X : PassiveMemory.Mat (Fin d)) :\n    PassiveMemory.Mat (Fin d) :=\n  PassiveMemory.systemMarginal (PassiveMemory.act Nde (PassiveMemory.withMemory E\n    (PassiveMemory.act Nen (Matrix.kronecker X (PassiveMemory.stateMatrix τ)))))\n\n/-- The normalized Choi matrix with output index first, as in Eq. (2). -/\nnoncomputable def PassiveMemory.choi (d : ℕ)\n    (F : PassiveMemory.Mat (Fin d) → PassiveMemory.Mat (Fin d)) :\n    PassiveMemory.Mat (Fin d × Fin d) :=\n  (d : ℂ)⁻¹ • (fun (i, j) (k, l) => F (Matrix.single j l 1) i k :\n    PassiveMemory.Mat (Fin d × Fin d))\n\ndef PassiveMemory.Gram {ι : Type*} [Fintype ι] (C : PassiveMemory.Mat ι) : Prop :=\n  C.PosSemidef ∧ ∀ i, C i i = 1\n\ndef PassiveMemory.DephasingGram {d : ℕ} (C : PassiveMemory.Mat (Fin d × Fin d)) : Prop :=\n  PassiveMemory.Gram C ∧ ∀ i k j l : Fin d, C (i, j) (i, l) = C (k, j) (k, l)\n\n/-- Definition 2 of the paper, with independence expressed as equality for every pair of inputs. -/\ndef PassiveMemory.Passive {d r : ℕ} (τ : PassiveMemory.DensityState (Fin r))\n    (Nen : PassiveMemory.KrausChannel (Fin d × Fin r)) : Prop :=\n  ∀ ρ σ : PassiveMemory.DensityState (Fin d),\n    PassiveMemory.memoryMarginal (PassiveMemory.act Nen\n      (Matrix.kronecker (PassiveMemory.stateMatrix ρ) (PassiveMemory.stateMatrix τ))) =\n    PassiveMemory.memoryMarginal (PassiveMemory.act Nen\n      (Matrix.kronecker (PassiveMemory.stateMatrix σ) (PassiveMemory.stateMatrix τ)))\n\n/-- The classical decomposition of Proposition 1(ii) in arbitrary finite dimension. -/\ndef PassiveMemory.ClassicalGram {d : ℕ} (C : PassiveMemory.Mat (Fin d × Fin d)) : Prop :=\n  ∃ (n : ℕ) (q : Fin n → ℝ) (P Q : Fin n → PassiveMemory.Mat (Fin d)),\n    (∀ a, 0 ≤ q a) ∧ (∑ a, q a) = 1 ∧\n    (∀ a, PassiveMemory.Gram (P a) ∧ PassiveMemory.Gram (Q a)) ∧\n    C = ∑ a, q a • Matrix.kronecker (P a) (Q a)\n\ndef PassiveMemory.Implements {d r : ℕ} (τ : PassiveMemory.DensityState (Fin r))\n    (Nen Nde : PassiveMemory.KrausChannel (Fin d × Fin r))\n    (C : PassiveMemory.Mat (Fin d × Fin d)) : Prop :=\n  PassiveMemory.DephasingGram C ∧ ∀ E : PassiveMemory.KrausChannel (Fin d),\n    PassiveMemory.choi d (PassiveMemory.implemented τ Nen Nde E) =\n      Matrix.hadamard C (PassiveMemory.choi d (PassiveMemory.act E))\n\n/-- Section V.C asks whether every passive realization has a classical Gram matrix. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d r : ℕ), 0 < d → 0 < r →\n    ∀ (τ : PassiveMemory.DensityState (Fin r))\n      (Nen Nde : PassiveMemory.KrausChannel (Fin d × Fin r))\n      (C : PassiveMemory.Mat (Fin d × Fin d)),\n      PassiveMemory.Implements τ Nen Nde C →\n        PassiveMemory.Passive τ Nen → PassiveMemory.ClassicalGram C\n",
+    "state": "preparing",
+    "target_digest": "2e0c166ed64ae1024f3777902c0e9977323eaeda1ddae2f94e2199168b62eee0"
+  },
+  "target_id": "proposition"
+}
