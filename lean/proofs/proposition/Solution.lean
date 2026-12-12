@@ -28,5 +28,7 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
   refine h d r hd hr τ Nen Nde C ?_ hPassive
   refine ⟨hImpl.1, ?_⟩
   intro E
-  rw [passiveMemory_implemented_eq]
-  exact hImpl.2 E
+  change PassiveMemory.choi d (⇑(implemented τ Nen Nde E)) =
+    Matrix.hadamard C (PassiveMemory.choi d (PassiveMemory.act E))
+  exact (congrArg (PassiveMemory.choi d)
+    (passiveMemory_implemented_eq τ Nen Nde E).symm).trans (hImpl.2 E)
